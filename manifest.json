@@ -1,0 +1,21 @@
+{
+  "name": "Sagai Ceremony – Gaurav & Sapna",
+  "short_name": "Gaurav & Sapna",
+  "description": "Wedding Sagai Ceremony Invitation for Gaurav & Sapna - 24 November 2026",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#580812",
+  "theme_color": "#8b1325",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "og-image.jpg",
+      "sizes": "1024x576",
+      "type": "image/jpeg"
+    }
+  ]
+}
