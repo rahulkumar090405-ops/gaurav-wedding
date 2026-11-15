@@ -19,8 +19,8 @@
 <meta property="og:url" content="https://yuvrajfoods.com/">
 <meta property="og:title" content="Sagai Ceremony – Gaurav &amp; Sapna">
 <meta property="og:description" content="🙏 !! Shri Ganeshay Namah !! 🙏 With immense joy, we invite you to celebrate the auspicious Sagai Ceremony of Gaurav &amp; Sapna. 📅 Tuesday, 24 November 2026. Your presence and blessings will make this special occasion even more memorable. We warmly welcome you and your family! ❤️ With regards, Premchand &amp; Family">
-<meta property="og:image" content="https://yuvrajfoods.com/sagai-ceremony.jpg">
-<meta property="og:image:secure_url" content="https://yuvrajfoods.com/sagai-ceremony.jpg">
+<meta property="og:image" content="https://yuvrajfoods.com/seo-image-gaurav.jpg">
+<meta property="og:image:secure_url" content="https://yuvrajfoods.com/seo-image-gaurav.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
@@ -32,7 +32,7 @@
 <meta name="twitter:url" content="https://yuvrajfoods.com/">
 <meta name="twitter:title" content="Sagai Ceremony – Gaurav &amp; Sapna">
 <meta name="twitter:description" content="🙏 !! Shri Ganeshay Namah !! 🙏 With immense joy, we invite you to celebrate the auspicious Sagai Ceremony of Gaurav &amp; Sapna. 📅 Tuesday, 24 November 2026. Your presence and blessings will make this special occasion even more memorable. We warmly welcome you and your family! ❤️ With regards, Premchand &amp; Family">
-<meta name="twitter:image" content="https://yuvrajfoods.com/sagai-ceremony.jpg">
+<meta name="twitter:image" content="https://yuvrajfoods.com/seo-image-gaurav.jpg">
 <meta name="twitter:image:alt" content="Sagai Ceremony of Gaurav &amp; Sapna - Tuesday, 24 November 2026">
 
 <!-- Theme & App Icons -->
@@ -57,8 +57,8 @@
   "name": "Sagai Ceremony – Gaurav & Sapna",
   "description": "🙏 !! Shri Ganeshay Namah !! 🙏 With immense joy, we invite you to celebrate the auspicious Sagai Ceremony of Gaurav & Sapna. Warmly welcomed by Premchand & Family.",
   "image": [
-    "https://yuvrajfoods.com/sagai-ceremony.jpg",
-    "https://yuvrajfoods.com/og-image.jpg"
+    "https://yuvrajfoods.com/seo-image-gaurav.jpg",
+    "https://yuvrajfoods.com/seo-image-gaurav.png"
   ],
   "startDate": "2026-11-24T13:00:00+05:30",
   "endDate": "2026-11-24T19:00:00+05:30",
@@ -1072,6 +1072,9 @@ footer {
   </button>
 </aside>
 
+<!-- Background Wedding Music Audio Element -->
+<audio id="weddingAudio" src="wedding-music.mp3" preload="auto" loop playsinline></audio>
+
 <!-- SVG Icons Definition -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -1253,7 +1256,7 @@ footer {
 
     <div class="invitation-frame">
       <div class="invitation-frame-inner" id="cardPreview" role="button" tabindex="0" aria-label="Open invitation card in full screen">
-        <img class="invitation-img" src="og-image.jpg" alt="Sagai Ceremony of Gaurav and Sapna - 24 November 2026" loading="eager" width="1024" height="576">
+        <img class="invitation-img" src="seo-image-gaurav.jpg" alt="Sagai Ceremony of Gaurav and Sapna - 24 November 2026" loading="eager" width="1200" height="675">
         <div class="zoom-hint">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM10 7H9v2H7v1h2v2h1v-2h2V9h-2z"/></svg>
           Tap to Zoom
@@ -1262,7 +1265,7 @@ footer {
     </div>
 
     <div class="card-actions">
-      <a class="btn btn-gold" href="og-image.jpg" download="Gaurav-Weds-Sapna-Sagai-Invitation.jpg">
+      <a class="btn btn-gold" href="seo-image-gaurav.png" download="seo-image-gaurav.png">
         <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
         Save Card to Phone
       </a>
@@ -1501,7 +1504,7 @@ footer {
 <!-- Lightbox Modal for Card -->
 <div class="modal" id="imageModal" role="dialog" aria-modal="true" aria-label="Card Lightbox">
   <button class="modal-close" id="modalClose" type="button" aria-label="Close modal">&times;</button>
-  <img class="modal-content" id="modalImg" src="og-image.jpg" alt="Sagai Ceremony of Gaurav &amp; Sapna">
+  <img class="modal-content" id="modalImg" src="seo-image-gaurav.jpg" alt="Sagai Ceremony of Gaurav &amp; Sapna">
 </div>
 
 <!-- Toast Alert -->
@@ -1742,151 +1745,85 @@ footer {
     }
   }
 
-  // 9. Auspicious Web Audio Indian Classical Melody Synthesizer (Shehnai & Tanpura Drone)
-  var audioCtx = null;
-  var isMusicPlaying = false;
-  var musicTimer = null;
-  var masterGain = null;
-  var droneOscs = [];
+  // 9. Auspicious Wedding Ringtone / Flute Music with Autoplay on Shared Link
+  var audio = document.getElementById('weddingAudio');
+  var eq = document.getElementById('musicEq');
+  var btn = document.getElementById('musicToggle');
+  var isPlaying = false;
+  var hasInteracted = false;
 
-  // Raga Yaman / Bilawal notes in Hz (Auspicious Indian Wedding Swaras: Sa, Re, Ga, Ma, Pa, Dha, Ni, Sa')
-  var baseSa = 220; // A3
-  var swaras = [
-    baseSa,                 // Sa
-    baseSa * 9/8,           // Re (247.5)
-    baseSa * 5/4,           // Ga (275)
-    baseSa * 4/3,           // Ma (293.3)
-    baseSa * 3/2,           // Pa (330)
-    baseSa * 5/3,           // Dha (366.6)
-    baseSa * 15/8,          // Ni (412.5)
-    baseSa * 2,             // Sa' (440)
-    baseSa * 9/4,           // Re' (495)
-    baseSa * 5/2            // Ga' (550)
-  ];
-
-  // Shehnai melody sequence (Indices of swaras)
-  var melodyPattern = [
-    { n: 0, d: 0.6 }, { n: 1, d: 0.4 }, { n: 2, d: 0.8 }, { n: 4, d: 0.9 },
-    { n: 2, d: 0.5 }, { n: 1, d: 0.5 }, { n: 0, d: 1.0 },
-    { n: 4, d: 0.6 }, { n: 6, d: 0.5 }, { n: 7, d: 1.1 }, { n: 6, d: 0.5 }, { n: 4, d: 0.8 },
-    { n: 2, d: 0.6 }, { n: 4, d: 0.6 }, { n: 2, d: 0.5 }, { n: 1, d: 0.5 }, { n: 0, d: 1.4 }
-  ];
-  var melodyStep = 0;
-
-  function initAudio() {
-    if (!audioCtx) {
-      var AudioContext = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new AudioContext();
+  function updateAudioUI(playing) {
+    isPlaying = playing;
+    if (playing) {
+      if (eq) eq.classList.remove('paused');
+      if (btn) {
+        btn.classList.add('active');
+        btn.setAttribute('aria-label', 'Pause wedding music');
+      }
+    } else {
+      if (eq) eq.classList.add('paused');
+      if (btn) {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-label', 'Play wedding music');
+      }
     }
   }
 
-  function startDrone() {
-    if (!audioCtx) return;
-    masterGain = audioCtx.createGain();
-    masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-    masterGain.gain.exponentialRampToValueAtTime(0.12, audioCtx.currentTime + 1.5);
-    masterGain.connect(audioCtx.destination);
+  function playAudio() {
+    if (!audio) return;
+    audio.volume = 0.85;
+    var promise = audio.play();
+    if (promise !== undefined) {
+      promise.then(function() {
+        updateAudioUI(true);
+      }).catch(function(err) {
+        updateAudioUI(false);
+      });
+    }
+  }
 
-    // Tanpura drone (Sa, Pa, Sa)
-    var dronePitches = [baseSa / 2, baseSa * 0.75, baseSa];
-    dronePitches.forEach(function(pitch) {
-      var osc = audioCtx.createOscillator();
-      var gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(pitch, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
-      osc.connect(gain);
-      gain.connect(masterGain);
-      osc.start();
-      droneOscs.push(osc);
+  function pauseAudio() {
+    if (!audio) return;
+    audio.pause();
+    updateAudioUI(false);
+  }
+
+  // Attempt autoplay immediately when link is loaded/shared
+  playAudio();
+
+  // Modern browsers require 1 interaction to unlock sound if strict autoplay is active
+  function unlockAndPlay() {
+    if (hasInteracted) return;
+    hasInteracted = true;
+    if (audio && audio.paused) {
+      playAudio();
+    }
+    removeInteractionListeners();
+  }
+
+  function removeInteractionListeners() {
+    ['click', 'touchstart', 'touchend', 'scroll', 'pointerdown', 'keydown'].forEach(function(evt) {
+      window.removeEventListener(evt, unlockAndPlay, { capture: true });
+      document.removeEventListener(evt, unlockAndPlay, { capture: true });
     });
   }
 
-  function playShehnaiNote() {
-    if (!isMusicPlaying || !audioCtx) return;
+  ['click', 'touchstart', 'touchend', 'scroll', 'pointerdown', 'keydown'].forEach(function(evt) {
+    window.addEventListener(evt, unlockAndPlay, { capture: true, passive: true });
+    document.addEventListener(evt, unlockAndPlay, { capture: true, passive: true });
+  });
 
-    var item = melodyPattern[melodyStep % melodyPattern.length];
-    melodyStep++;
-    var freq = swaras[item.n];
-    var duration = item.d;
-
-    // Dual oscillator with subtle nasal reed buzz characteristic of Shehnai
-    var osc1 = audioCtx.createOscillator();
-    var osc2 = audioCtx.createOscillator();
-    var noteGain = audioCtx.createGain();
-    var filter = audioCtx.createBiquadFilter();
-
-    osc1.type = 'sawtooth';
-    osc2.type = 'sine';
-    osc1.frequency.setValueAtTime(freq, audioCtx.currentTime);
-    osc2.frequency.setValueAtTime(freq * 1.002, audioCtx.currentTime);
-
-    // Meend / Glissando bend
-    osc1.frequency.exponentialRampToValueAtTime(freq * 1.01, audioCtx.currentTime + duration * 0.3);
-    osc1.frequency.exponentialRampToValueAtTime(freq, audioCtx.currentTime + duration);
-
-    filter.type = 'bandpass';
-    filter.frequency.setValueAtTime(freq * 2.2, audioCtx.currentTime);
-    filter.Q.setValueAtTime(2.5, audioCtx.currentTime);
-
-    var now = audioCtx.currentTime;
-    noteGain.gain.setValueAtTime(0.0001, now);
-    noteGain.gain.linearRampToValueAtTime(0.08, now + 0.08); // attack
-    noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.15); // release
-
-    osc1.connect(filter);
-    osc2.connect(filter);
-    filter.connect(noteGain);
-    noteGain.connect(masterGain);
-
-    osc1.start(now);
-    osc2.start(now);
-    osc1.stop(now + duration + 0.2);
-    osc2.stop(now + duration + 0.2);
-
-    musicTimer = setTimeout(playShehnaiNote, duration * 1000);
-  }
-
-  function stopMusic() {
-    isMusicPlaying = false;
-    clearTimeout(musicTimer);
-    if (masterGain && audioCtx) {
-      masterGain.gain.linearRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
-      setTimeout(function() {
-        droneOscs.forEach(function(o) { try { o.stop(); } catch(e){} });
-        droneOscs = [];
-      }, 700);
-    }
-    var eq = document.getElementById('musicEq');
-    var btn = document.getElementById('musicToggle');
-    if (eq) eq.classList.add('paused');
-    if (btn) btn.classList.remove('active');
-  }
-
-  function startMusic() {
-    initAudio();
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume();
-    }
-    isMusicPlaying = true;
-    startDrone();
-    playShehnaiNote();
-
-    var eq = document.getElementById('musicEq');
-    var btn = document.getElementById('musicToggle');
-    if (eq) eq.classList.remove('paused');
-    if (btn) btn.classList.add('active');
-    showToast("🎶 Playing auspicious wedding Shehnai melody");
-  }
-
-  var musicToggle = document.getElementById('musicToggle');
-  if (musicToggle) {
-    musicToggle.addEventListener('click', function() {
-      if (isMusicPlaying) {
-        stopMusic();
+  // Toggle button click
+  if (btn) {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      hasInteracted = true;
+      if (audio && !audio.paused) {
+        pauseAudio();
         showToast("Music muted");
       } else {
-        startMusic();
+        playAudio();
+        showToast("🎶 Playing wedding music");
       }
     });
   }
