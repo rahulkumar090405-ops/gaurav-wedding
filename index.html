@@ -949,6 +949,42 @@ footer {
   color: var(--ink-secondary);
 }
 
+/* Music Autoplay Prompt Pill */
+.music-prompt {
+  position: fixed;
+  bottom: 74px;
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  background: linear-gradient(135deg, rgba(88, 8, 18, 0.96) 0%, rgba(138, 17, 34, 0.96) 100%);
+  border: 1.5px solid var(--gold-pure);
+  color: var(--gold-light);
+  padding: 10px 22px;
+  border-radius: 999px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7), 0 0 15px var(--gold-glow);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-cinzel);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  z-index: 150;
+  cursor: pointer;
+  animation: floatGlow 2s infinite ease-in-out;
+  backdrop-filter: blur(8px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  white-space: nowrap;
+}
+@keyframes floatGlow {
+  0%, 100% { box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6), 0 0 10px var(--gold-glow); transform: translateX(-50%) translateY(0); }
+  50% { box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8), 0 0 25px rgba(229, 185, 76, 0.8); transform: translateX(-50%) translateY(-3px); }
+}
+.music-prompt.hide {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(20px);
+}
+
 /* ---------- FIXED BOTTOM ACTION BAR FOR MOBILE ---------- */
 .mobile-bottom-bar {
   position: fixed;
@@ -1481,6 +1517,11 @@ footer {
 
 </main>
 
+<!-- Golden Music Autoplay Prompt -->
+<div id="musicPrompt" class="music-prompt hide" role="button" tabindex="0" aria-label="Tap to play wedding music">
+  <span>🎵 Tap anywhere for Wedding Music</span>
+</div>
+
 <!-- Sticky Mobile Bottom Bar -->
 <nav class="mobile-bottom-bar" aria-label="Quick Actions">
   <a class="bottom-item" href="#top">
@@ -1745,12 +1786,13 @@ footer {
     }
   }
 
-  // 9. Auspicious Wedding Ringtone / Flute Music with Autoplay on Shared Link
+  // 9. Auspicious Wedding Ringtone / Flute Music with Autoplay within 2 Seconds
   var audio = document.getElementById('weddingAudio');
   var eq = document.getElementById('musicEq');
   var btn = document.getElementById('musicToggle');
+  var promptEl = document.getElementById('musicPrompt');
   var isPlaying = false;
-  var hasInteracted = false;
+  var hasStarted = false;
 
   function updateAudioUI(playing) {
     isPlaying = playing;
@@ -1760,6 +1802,7 @@ footer {
         btn.classList.add('active');
         btn.setAttribute('aria-label', 'Pause wedding music');
       }
+      if (promptEl) promptEl.classList.add('hide');
     } else {
       if (eq) eq.classList.add('paused');
       if (btn) {
@@ -1769,61 +1812,96 @@ footer {
     }
   }
 
-  function playAudio() {
-    if (!audio) return;
+  function startAudioPlayback() {
+    if (!audio || isPlaying) return;
+    audio.muted = false;
     audio.volume = 0.85;
-    var promise = audio.play();
-    if (promise !== undefined) {
-      promise.then(function() {
+    var playPromise = audio.play();
+    if (playPromise !== undefined) {
+      playPromise.then(function() {
+        hasStarted = true;
         updateAudioUI(true);
       }).catch(function(err) {
-        updateAudioUI(false);
+        // Strict browser autoplay policy blocked immediate unmuted sound.
+        // Fallback: start muted first (always allowed by browsers), then unmute
+        audio.muted = true;
+        audio.play().catch(function(){});
+        if (promptEl && !hasStarted) {
+          promptEl.classList.remove('hide');
+        }
       });
     }
   }
 
-  function pauseAudio() {
-    if (!audio) return;
-    audio.pause();
-    updateAudioUI(false);
-  }
+  // 1. Initial immediate start attempt
+  startAudioPlayback();
 
-  // Attempt autoplay immediately when link is loaded/shared
-  playAudio();
-
-  // Modern browsers require 1 interaction to unlock sound if strict autoplay is active
-  function unlockAndPlay() {
-    if (hasInteracted) return;
-    hasInteracted = true;
-    if (audio && audio.paused) {
-      playAudio();
+  // 2. Guaranteed attempt within 2 seconds
+  setTimeout(function() {
+    if (!isPlaying && audio) {
+      audio.muted = false;
+      audio.volume = 0.85;
+      audio.play().then(function() {
+        hasStarted = true;
+        updateAudioUI(true);
+      }).catch(function() {
+        if (promptEl && !hasStarted) {
+          promptEl.classList.remove('hide');
+        }
+      });
     }
-    removeInteractionListeners();
+  }, 1800);
+
+  // 3. User interaction listener to immediately start sound on first tap/scroll/click
+  function onFirstUserGesture() {
+    if (hasStarted && isPlaying) return;
+    hasStarted = true;
+    if (audio) {
+      audio.muted = false;
+      audio.volume = 0.85;
+      audio.play().then(function() {
+        updateAudioUI(true);
+      }).catch(function(){});
+    }
+    removeGestureListeners();
   }
 
-  function removeInteractionListeners() {
+  function removeGestureListeners() {
     ['click', 'touchstart', 'touchend', 'scroll', 'pointerdown', 'keydown'].forEach(function(evt) {
-      window.removeEventListener(evt, unlockAndPlay, { capture: true });
-      document.removeEventListener(evt, unlockAndPlay, { capture: true });
+      window.removeEventListener(evt, onFirstUserGesture, { capture: true });
+      document.removeEventListener(evt, onFirstUserGesture, { capture: true });
     });
   }
 
   ['click', 'touchstart', 'touchend', 'scroll', 'pointerdown', 'keydown'].forEach(function(evt) {
-    window.addEventListener(evt, unlockAndPlay, { capture: true, passive: true });
-    document.addEventListener(evt, unlockAndPlay, { capture: true, passive: true });
+    window.addEventListener(evt, onFirstUserGesture, { capture: true, passive: true });
+    document.addEventListener(evt, onFirstUserGesture, { capture: true, passive: true });
   });
+
+  // Tap on the prompt directly
+  if (promptEl) {
+    promptEl.addEventListener('click', function(e) {
+      e.stopPropagation();
+      onFirstUserGesture();
+    });
+  }
 
   // Toggle button click
   if (btn) {
     btn.addEventListener('click', function(e) {
       e.stopPropagation();
-      hasInteracted = true;
+      hasStarted = true;
       if (audio && !audio.paused) {
-        pauseAudio();
+        audio.pause();
+        updateAudioUI(false);
         showToast("Music muted");
-      } else {
-        playAudio();
-        showToast("🎶 Playing wedding music");
+      } else if (audio) {
+        audio.muted = false;
+        audio.volume = 0.85;
+        audio.play().then(function() {
+          updateAudioUI(true);
+          showToast("🎶 Playing wedding music");
+        });
       }
     });
   }
